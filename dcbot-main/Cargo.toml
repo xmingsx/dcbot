@@ -1,0 +1,21 @@
+[package]
+name = "dcbot"
+version = "0.1.0"
+edition = "2021"
+description = "Minori Discord Bot (Project SEKAI) ported from Python to Rust"
+
+[[bin]]
+name = "bot"
+path = "discordbot/bot.rs"
+
+[dependencies]
+poise = "0.6"
+serenity = { version = "0.12", features = ["collector"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util"] }
+sqlx = { version = "0.8", features = ["postgres", "runtime-tokio", "tls-rustls"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+chrono = "0.4"
+rand = "0.8"
+futures = "0.3"
+dotenvy = "0.15"
