@@ -1059,8 +1059,8 @@ mod commands {
     
         use futures::StreamExt;
         use poise::serenity_prelude::{
-            self as serenity, AutocompleteChoice, ButtonStyle, ComponentInteractionCollector,
-            CreateActionRow, CreateButton, CreateEmbed, CreateEmbedFooter, CreateInteractionResponse,
+            AutocompleteChoice, ButtonStyle, ComponentInteractionCollector, CreateActionRow,
+            CreateButton, CreateEmbed, CreateEmbedFooter, CreateInteractionResponse,
             CreateInteractionResponseMessage,
         };
         use rand::seq::SliceRandom;
@@ -1711,12 +1711,12 @@ mod commands {
                 let bot_pos = guild
                     .members
                     .get(&bot_id)
-                    .and_then(|m| m.highest_role_info(&ctx.serenity_context().cache))
-                    .map(|(_, pos)| pos);
+                    .and_then(|m| guild.member_highest_role(m))
+                    .map(|r| r.position);
     
-                let target_pos = target
-                    .highest_role_info(&ctx.serenity_context().cache)
-                    .map(|(_, pos)| pos)
+                let target_pos = guild
+                    .member_highest_role(target)
+                    .map(|r| r.position)
                     .unwrap_or(0);
     
                 (is_admin, guild.owner_id, bot_pos, target_pos)
