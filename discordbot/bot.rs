@@ -218,7 +218,7 @@ mod data {
     
         const MINORI_IMAGES: &[&str] = &[
             "https://static.wikia.nocookie.net/projectsekai/images/d/d0/Happy_Birthday%21%21_2025_%28Minori%29.png/revision/latest/scale-to-width-down/1000?cb=20250413150129",
-            "https://static.wikia.nocookie.net/projectsekai/images/b/be/Glittering_Idol%21_T.png/revision/latest/scale-to-width-down/1000?cb=20250930030051",
+            "https://static.wikia.nocookie.net/projectsekai/images/1/19/Glittering_Idol%21_T_fantrim.png/revision/latest/scale-to-width-down/1000?cb=20260204161705",
             "https://static.wikia.nocookie.net/projectsekai/images/8/81/Each_Dream_Weaves_Another_T.png/revision/latest/scale-to-width-down/1000?cb=20240102194222",
             "https://static.wikia.nocookie.net/projectsekai/images/5/53/Blessings_From_My_Friends_T.png/revision/latest/scale-to-width-down/1000?cb=20211001233144",
             "https://static.wikia.nocookie.net/projectsekai/images/2/2f/Happy_Birthday%21%21_2024_%28Minori%29.png/revision/latest/scale-to-width-down/1000?cb=20240413152651",
@@ -228,7 +228,7 @@ mod data {
             "https://static.wikia.nocookie.net/projectsekai/images/4/4c/Watch_Me_Transform%21_T.png/revision/latest/scale-to-width-down/1000?cb=20240531050532",
             "https://static.wikia.nocookie.net/projectsekai/images/6/63/Falling_With_Honor_T.png/revision/latest/scale-to-width-down/1000?cb=20220630031857",
             "https://static.wikia.nocookie.net/projectsekai/images/5/55/I%27m_Gonna_Lose_My_Head%21_T.png/revision/latest/scale-to-width-down/1000?cb=20221031030101",
-            "https://static.wikia.nocookie.net/projectsekai/images/e/ed/The_Dreams_That_Get_Lost_In_The_Crowd_T.png/revision/latest/scale-to-width-down/1000?cb=20250808032731",
+            "https://static.wikia.nocookie.net/projectsekai/images/0/0d/A_Dream_Lost_In_The_Crowds_T.png/revision/latest/scale-to-width-down/1000?cb=20250808032731",
             "https://static.wikia.nocookie.net/projectsekai/images/7/7d/Happy_Birthday%21%21_2023_%28Minori%29.png/revision/latest/scale-to-width-down/1000?cb=20230415090351",
             "https://static.wikia.nocookie.net/projectsekai/images/8/81/Dance_Of_Wishes_T.png/revision/latest/scale-to-width-down/1000?cb=20251231030116",
             "https://static.wikia.nocookie.net/projectsekai/images/a/a7/Watching_Her_Back_T.png/revision/latest/scale-to-width-down/1000?cb=20230930061929",
@@ -575,7 +575,7 @@ mod data {
                 name: "✨ Glittering Idol!",
                 character: "Minori Hanasato",
                 rarity: 4,
-                image: "https://static.wikia.nocookie.net/projectsekai/images/b/be/Glittering_Idol%21_T.png/revision/latest/scale-to-width-down/1000?cb=20250930030051",
+                image: "https://static.wikia.nocookie.net/projectsekai/images/1/19/Glittering_Idol%21_T_fantrim.png/revision/latest/scale-to-width-down/1000?cb=20260204161705",
             },
             Card {
                 id: "minori_each_dream",
@@ -631,7 +631,7 @@ mod data {
                 name: "🌠 The Dreams That Get Lost In The Crowd",
                 character: "Minori Hanasato",
                 rarity: 4,
-                image: "https://static.wikia.nocookie.net/projectsekai/images/e/ed/The_Dreams_That_Get_Lost_In_The_Crowd_T.png/revision/latest/scale-to-width-down/1000?cb=20250808032731",
+                image: "https://static.wikia.nocookie.net/projectsekai/images/0/0d/A_Dream_Lost_In_The_Crowds_T.png/revision/latest/scale-to-width-down/1000?cb=20250808032731",
             },
             Card {
                 id: "minori_dance_of_wishes",
