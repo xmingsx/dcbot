@@ -117,17 +117,6 @@ mod db {
         pub async fn get_user(&self, user_id: u64) -> Result<UserData, sqlx::Error> {
             let uid = user_id.to_string();
 
-            sqlx::query(
-                r#"
-                INSERT INTO users (user_id, gems, daily, solo_count, clear_count, fail_count)
-                VALUES ($1, 0, '', 0, 0, 0)
-                ON CONFLICT (user_id) DO NOTHING
-                "#,
-            )
-            .bind(&uid)
-            .execute(&self.pool)
-            .await?;
-
             let row = sqlx::query(
                 r#"
                 SELECT user_id, gems, daily, solo_count, clear_count, fail_count
@@ -136,8 +125,35 @@ mod db {
                 "#,
             )
             .bind(&uid)
-            .fetch_one(&self.pool)
+            .fetch_optional(&self.pool)
             .await?;
+
+            let row = match row {
+                Some(row) => row,
+                None => {
+                    sqlx::query(
+                        r#"
+                        INSERT INTO users (user_id, gems, daily, solo_count, clear_count, fail_count)
+                        VALUES ($1, 0, '', 0, 0, 0)
+                        ON CONFLICT (user_id) DO NOTHING
+                        "#,
+                    )
+                    .bind(&uid)
+                    .execute(&self.pool)
+                    .await?;
+
+                    sqlx::query(
+                        r#"
+                        SELECT user_id, gems, daily, solo_count, clear_count, fail_count
+                        FROM users
+                        WHERE user_id = $1
+                        "#,
+                    )
+                    .bind(&uid)
+                    .fetch_one(&self.pool)
+                    .await?
+                }
+            };
 
             Ok(UserData {
                 user_id: row.get("user_id"),
@@ -5786,6 +5802,8 @@ mod commands {
         /// Xem hồ sơ của bạn
         #[poise::command(slash_command)]
         pub async fn profile(ctx: Context<'_>) -> Result<(), Error> {
+            ctx.defer().await?;
+
             let author = ctx.author();
             let user = ctx.data().db.get_user(author.id.get()).await?;
 
@@ -5814,6 +5832,9 @@ mod commands {
         /// Nhận đá hằng ngày
         #[poise::command(slash_command)]
         pub async fn daily(ctx: Context<'_>) -> Result<(), Error> {
+            // Defer ngay để tránh lỗi 10062 (Unknown interaction) khi DB phản hồi chậm quá 3 giây.
+            ctx.defer().await?;
+
             let mut user = ctx.data().db.get_user(ctx.author().id.get()).await?;
 
             let today = (Utc::now() + ChronoDuration::hours(7))
@@ -5866,14 +5887,14 @@ mod commands {
             let rolls = amount.rolls();
             let cost = 300 * rolls as i32;
 
+            ctx.defer().await?;
+
             let mut user = ctx.data().db.get_user(user_id).await?;
             if user.gems < cost {
                 ctx.say(format!("❌ Bạn cần {cost} 💎 để quay gacha x{rolls}."))
                     .await?;
                 return Ok(());
             }
-
-            ctx.defer().await?;
 
             user.gems -= cost;
             let mut inventory = ctx.data().db.get_inventory(user_id).await?;
@@ -6000,6 +6021,8 @@ mod commands {
         /// Xem bộ sưu tập thẻ của bạn
         #[poise::command(slash_command)]
         pub async fn inventory(ctx: Context<'_>) -> Result<(), Error> {
+            ctx.defer().await?;
+
             let owned_ids = ctx.data().db.get_inventory(ctx.author().id.get()).await?;
 
             if owned_ids.is_empty() {
@@ -6134,6 +6157,8 @@ mod commands {
                 return Ok(());
             }
 
+            ctx.defer().await?;
+
             let mut user = ctx.data().db.get_user(user_id).await?;
             let level = song.level(difficulty);
             let reward = difficulty.reward();
@@ -6201,6 +6226,8 @@ mod commands {
                 .await?;
                 return Ok(());
             };
+
+            ctx.defer().await?;
 
             let attachment = CreateAttachment::path(path).await?;
             ctx.send(
